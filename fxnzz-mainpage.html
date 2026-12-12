@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="FXNZZ — Tak semua progres harus kamu kerjakan sendiri. Temukan layanan yang sesuai kebutuhan akun game-mu.">
+  <title>FXNZZ — Fokus pada Tujuan</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090909;
+      --surface: #111111;
+      --surface-soft: #171717;
+      --text: #f5f5f2;
+      --muted: #a4a4a0;
+      --muted-2: #777773;
+      --line: rgba(255,255,255,.14);
+      --line-strong: rgba(255,255,255,.28);
+      --white: #fff;
+      --black: #080808;
+      --content: 1280px;
+      --ease: cubic-bezier(.22,.8,.2,1);
+      --intro-duration: 4s;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { min-width: 320px; background: var(--bg); scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      overflow-x: clip;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    a { color: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    ::selection { color: #080808; background: #f5f5f2; }
+
+    .site-shell {
+      width: min(calc(100% - 64px), var(--content));
+      margin-inline: auto;
+    }
+
+    .site-header {
+      min-height: 86px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand-name {
+      font-size: 21px;
+      line-height: 1;
+      font-weight: 780;
+      letter-spacing: -.075em;
+    }
+    .brand-mark { color: #8e8e89; font-size: 10px; letter-spacing: .18em; font-weight: 550; }
+    .header-note {
+      color: var(--muted-2);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, .97fr) minmax(0, 1.03fr);
+      align-items: center;
+      gap: clamp(38px, 6vw, 92px);
+      min-height: 610px;
+      padding-block: clamp(48px, 5.1vw, 72px);
+      isolation: isolate;
+    }
+
+    .hero-copy { position: relative; z-index: 2; max-width: 590px; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 18px;
+      margin: 0 0 26px;
+      color: #bdbdb8;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: .19em;
+      line-height: 1.5;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 26px;
+      height: 1px;
+      background: #f5f5f2;
+      opacity: .8;
+    }
+    .typing-word {
+      display: inline-block;
+      min-width: 18ch;
+      overflow: hidden;
+      white-space: nowrap;
+      vertical-align: bottom;
+      clip-path: inset(0 100% 0 0);
+      animation: typingReveal 1.15s steps(17, end) .35s forwards;
+    }
+
+    .hero-title {
+      position: relative;
+      max-width: 700px;
+      margin: 0;
+      font-size: clamp(43px, 4.55vw, 66px);
+      font-weight: 640;
+      letter-spacing: -.073em;
+      line-height: .99;
+      text-wrap: balance;
+    }
+    .title-line { display: block; overflow: hidden; white-space: nowrap; clip-path: inset(0 0 100% 0); padding: .045em .08em .12em 0; animation: lineReveal 720ms var(--ease) forwards; animation-delay: 620ms; }
+    .title-line + .title-line { margin-top: .04em; }
+    .title-line:nth-child(2) { animation-delay: 820ms; }
+    .title-line:nth-child(3) { animation-delay: 1020ms; }
+    .char {
+      display: inline-block;
+      opacity: 0;
+      filter: blur(12px);
+      transform: translate3d(0, 112%, 0) rotateX(-24deg);
+      transform-origin: 50% 100%;
+      animation: characterRise 850ms var(--ease) forwards;
+      animation-delay: calc(850ms + (var(--i) * 24ms));
+      will-change: transform, opacity, filter;
+    }
+    .title-line:nth-child(2) .char { animation-delay: calc(1050ms + (var(--i) * 24ms)); }
+    .title-line:nth-child(3) .char { animation-delay: calc(1260ms + (var(--i) * 24ms)); }
+    .hero-title::after {
+      content: attr(data-glitch);
+      position: absolute;
+      inset: 0 auto auto 0;
+      width: 100%;
+      color: #fff;
+      opacity: 0;
+      pointer-events: none;
+      white-space: pre;
+      line-height: .99;
+      clip-path: inset(0 0 100% 0);
+      animation: glitchBurst 4s steps(1, end) both;
+    }
+
+    .hero-description {
+      max-width: 440px;
+      margin: 27px 0 0;
+      color: #b8b8b3;
+      font-size: clamp(15px, 1.22vw, 17px);
+      font-weight: 400;
+      line-height: 1.8;
+      letter-spacing: -.012em;
+      opacity: 0;
+      transform: translateY(16px);
+      animation: supportingText 700ms var(--ease) 2.05s forwards;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-top: 36px;
+      opacity: 0;
+      transform: translateY(13px);
+      animation: supportingText 650ms var(--ease) 2.28s forwards;
+    }
+    .hub-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 26px;
+      min-width: 208px;
+      min-height: 56px;
+      padding: 0 19px 0 21px;
+      border: 1px solid rgba(255,255,255,.84);
+      background: var(--text);
+      color: var(--black);
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 730;
+      letter-spacing: .105em;
+      text-transform: uppercase;
+      transition: color 220ms ease, background 220ms ease, border-color 220ms ease, transform 220ms ease;
+    }
+    .hub-link svg { width: 16px; height: 16px; transition: transform 220ms var(--ease); }
+    .hub-link:hover {
+      color: var(--white);
+      background: transparent;
+      border-color: var(--white);
+      transform: translateY(-2px);
+    }
+    .hub-link:hover svg { transform: translate(3px, -3px); }
+    .hub-link:focus-visible { outline: 2px solid #fff; outline-offset: 5px; }
+
+    .media-column { position: relative; width: 100%; min-width: 0; }
+    .media-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #161616;
+      border: 1px solid rgba(255,255,255,.22);
+      isolation: isolate;
+      opacity: 0;
+      transform: translate3d(22px, 0, 0) scale(.985);
+      animation: mediaEnter 900ms var(--ease) 650ms forwards;
+    }
+    .media-frame::before {
+      content: "";
+      position: absolute;
+      z-index: 2;
+      inset: 0;
+      border: 1px solid rgba(255,255,255,.12);
+      pointer-events: none;
+    }
+    .media-frame::after {
+      content: "";
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      background: linear-gradient(115deg, rgba(255,255,255,.07), transparent 35%, transparent 70%, rgba(255,255,255,.045));
+      pointer-events: none;
+    }
+    .media-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: grayscale(.72) contrast(1.06);
+      background: #101010;
+    }
+    .media-fallback {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 71% 33%, rgba(255,255,255,.11), transparent 34%),
+        linear-gradient(135deg, #242424 0%, #111 48%, #070707 100%);
+    }
+    .media-fallback::before,
+    .media-fallback::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(255,255,255,.17);
+      transform: rotate(-27deg);
+    }
+    .media-fallback::before { width: 77%; height: 150%; left: 26%; top: -27%; }
+    .media-fallback::after { width: 43%; height: 145%; left: 54%; top: -22%; border-color: rgba(255,255,255,.1); }
+    .fallback-wordmark {
+      position: relative;
+      z-index: 1;
+      color: rgba(255,255,255,.88);
+      font-size: clamp(64px, 11vw, 150px);
+      line-height: .8;
+      font-weight: 780;
+      letter-spacing: -.105em;
+      transform: translateX(-.045em);
+      user-select: none;
+    }
+    .fallback-corner {
+      position: absolute;
+      z-index: 2;
+      left: 19px;
+      bottom: 17px;
+      color: rgba(255,255,255,.65);
+      font: 9px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .media-index {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: 13px;
+      color: var(--muted-2);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 9px;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      opacity: 0;
+      animation: supportingText 600ms var(--ease) 1.5s forwards;
+    }
+
+    .hero-rule {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      max-width: 445px;
+      margin-top: 38px;
+      color: #777772;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 9px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      opacity: 0;
+      animation: supportingText 600ms var(--ease) 2.5s forwards;
+    }
+    .hero-rule::before { content: ""; width: 32px; height: 1px; background: #656560; flex: 0 0 auto; }
+
+    .ticker {
+      width: 100%;
+      max-width: 100%;
+      overflow: clip;
+      contain: paint;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding-block: 17px;
+      opacity: 0;
+      animation: supportingText 550ms var(--ease) 2.7s forwards;
+    }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      align-items: center;
+      gap: 0;
+      animation: tickerMove 26s linear 4s infinite;
+    }
+    .ticker-group { display: flex; align-items: center; gap: 34px; white-space: nowrap; }
+    .ticker-item {
+      color: #a4a49f;
+      font-size: 10px;
+      font-weight: 580;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    .ticker-dot { width: 4px; height: 4px; background: #f5f5f2; border-radius: 50%; opacity: .7; }
+
+    .site-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      padding-block: 24px 30px;
+      color: #777772;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 9px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .footer-brand { color: #d5d5d0; font-weight: 700; letter-spacing: .08em; }
+
+    @keyframes lineReveal { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+    @keyframes characterRise {
+      0% { opacity: 0; filter: blur(12px); transform: translate3d(0,112%,0) rotateX(-24deg); }
+      72% { opacity: 1; filter: blur(0); transform: translate3d(0,-4%,0) rotateX(2deg); }
+      100% { opacity: 1; filter: blur(0); transform: translate3d(0,0,0) rotateX(0); }
+    }
+    @keyframes typingReveal { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+    @keyframes supportingText { to { opacity: 1; transform: translateY(0); } }
+    @keyframes mediaEnter { to { opacity: 1; transform: translate3d(0,0,0) scale(1); } }
+    @keyframes glitchBurst {
+      0%, 7%, 14%, 100% { opacity: 0; clip-path: inset(0 0 100% 0); transform: translateX(0); }
+      8% { opacity: .38; clip-path: inset(12% 0 72% 0); transform: translateX(-5px); text-shadow: 4px 0 #fff, -4px 0 #777; }
+      9% { opacity: .24; clip-path: inset(52% 0 30% 0); transform: translateX(6px); }
+      10% { opacity: .32; clip-path: inset(78% 0 8% 0); transform: translateX(-3px); }
+      11% { opacity: 0; clip-path: inset(0 0 100% 0); transform: translateX(0); }
+    }
+    @keyframes tickerMove { to { transform: translateX(-50%); } }
+
+    @media (min-width: 1500px) {
+      .hero { min-height: 660px; }
+    }
+    @media (max-width: 1000px) {
+      .site-shell { width: min(calc(100% - 48px), var(--content)); }
+      .hero { gap: 34px; grid-template-columns: minmax(0, 1fr) minmax(0, .95fr); min-height: 560px; }
+      .hero-title { font-size: clamp(36px, 5vw, 52px); }
+      .hero-description { max-width: 390px; }
+      .hub-link { min-width: 190px; }
+    }
+    @media (max-width: 720px) {
+      .site-shell { width: min(calc(100% - 40px), 560px); }
+      .site-header { min-height: 70px; }
+      .header-note { font-size: 8px; letter-spacing: .1em; }
+      .brand-name { font-size: 19px; }
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 34px;
+        min-height: auto;
+        padding-block: 58px 52px;
+      }
+      .hero-copy { max-width: 100%; }
+      .eyebrow { margin-bottom: 20px; font-size: 9px; }
+      .hero-title { max-width: 560px; font-size: clamp(43px, 10vw, 62px); line-height: 1.015; }
+      .hero-description { max-width: 480px; margin-top: 22px; font-size: 15px; line-height: 1.75; }
+      .hero-actions { margin-top: 27px; }
+      .hero-rule { margin-top: 28px; }
+      .media-column { width: 100%; }
+      .media-frame { aspect-ratio: 16 / 9; }
+      .media-index { margin-top: 11px; font-size: 8px; }
+      .ticker { padding-block: 14px; }
+      .ticker-track, .ticker-group { gap: 25px; }
+      .ticker-item { font-size: 9px; }
+      .site-footer { align-items: flex-start; padding-block: 21px 25px; font-size: 8px; }
+    }
+    @media (max-width: 420px) {
+      .site-shell { width: calc(100% - 36px); }
+      .header-note { max-width: 120px; text-align: right; line-height: 1.5; }
+      .hero { padding-top: 49px; gap: 30px; }
+      .hero-title { font-size: clamp(34px, 9.3vw, 46px); letter-spacing: -.075em; }
+      .hero-description { font-size: 14px; }
+      .hub-link { width: 100%; min-height: 54px; }
+      .hero-actions { width: 100%; }
+      .fallback-wordmark { font-size: 83px; }
+      .site-footer { flex-direction: column; gap: 9px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+      .char { opacity: 1; filter: none; transform: none; }
+      .title-line { clip-path: none; }
+      .hero-description, .hero-actions, .hero-rule, .media-frame, .media-index, .ticker { opacity: 1; transform: none; }
+      .typing-word { clip-path: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="site-shell">
+    <header class="site-header" aria-label="Header FXNZZ">
+      <div class="brand" aria-label="FXNZZ">
+        <span class="brand-name">FXNZZ.</span>
+        <span class="brand-mark">LAYANAN GAME</span>
+      </div>
+      <span class="header-note">Fokus pada tujuan, bukan rutinitas.</span>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="typing-word">SUSAH NYARI PENJOKI TRUSTED? CUMAN HANYA DI FXNZZ TEMPAT TRUSTED</span></p>
+
+          <h1 class="hero-title" id="hero-title" data-glitch="Tak semua progres&#10;harus kamu&#10;kerjakan sendiri.">
+            <span class="title-line" data-text="Tak semua progres">Tak semua progres</span>
+            <span class="title-line" data-text="harus kamu">harus kamu</span>
+            <span class="title-line" data-text="kerjakan sendiri.">kerjakan sendiri.</span>
+          </h1>
+
+          <p class="hero-description">
+            Punya target dalam game? Temukan layanan yang sesuai kebutuhan akunmu. Kami bantu pengerjaannya dengan proses yang terarah.
+          </p>
+
+          <div class="hero-actions">
+            <!-- Game Hub dibuat sebagai halaman terpisah. Ubah href ini jika nama file tujuan berbeda. -->
+            <a class="hub-link" href="gamehub.html">
+              <span>Masuk ke FXNZZ CENTER</span>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M4 10h11M10 4l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"/>
+              </svg>
+            </a>
+          </div>
+
+          <p class="hero-rule">Fokus pada tujuan, bukan rutinitas.</p>
+        </div>
+
+        <div class="media-column">
+          <div class="media-frame" id="media-frame">
+            <div class="media-fallback" id="media-fallback" aria-hidden="true">
+              <span class="fallback-wordmark">FXNZZ</span>
+              <span class="fallback-corner">Grown Beyond The Dark</span>
+            </div>
+            <video class="media-video" id="hero-video" autoplay muted loop playsinline preload="metadata" aria-label="Video utama FXNZZ"></video>
+          </div>
+          <div class="media-index">
+            <span>FXNZZ</span>
+            <span></span>
+          </div>
+        </div>
+      </section>
+
+      <div class="ticker" aria-label="Fokus pada tujuan, bukan rutinitas">
+        <div class="ticker-track">
+          <div class="ticker-group" aria-hidden="true">
+            <span class="ticker-item">Fokus pada tujuan</span><span class="ticker-dot"></span>
+            <span class="ticker-item">Bukan rutinitas</span><span class="ticker-dot"></span>
+            <span class="ticker-item">Progres yang terarah</span><span class="ticker-dot"></span>
+            <span class="ticker-item">Fokus pada tujuan</span><span class="ticker-dot"></span>
+          </div>
+          <div class="ticker-group" aria-hidden="true">
+            <span class="ticker-item">Fokus pada tujuan</span><span class="ticker-dot"></span>
+            <span class="ticker-item">Bukan rutinitas</span><span class="ticker-dot"></span>
+            <span class="ticker-item">Progres yang terarah</span><span class="ticker-dot"></span>
+            <span class="ticker-item">Fokus pada tujuan</span><span class="ticker-dot"></span>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <span class="footer-brand">FXNZZ.</span>
+      <span>Fokus pada tujuan, bukan rutinitas.</span>
+      <span>© 2026 FXNZZ STORE</span>
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // Tempel URL MP4 ImageKit di antara tanda kutip. Kosongkan untuk memakai visual fallback.
+      const IMAGEKIT_VIDEO_URL = 'madam.mp4';
+
+      const video = document.getElementById('hero-video');
+      const fallback = document.getElementById('media-fallback');
+      const titleLines = document.querySelectorAll('.title-line');
+
+      // Pisahkan teks menjadi huruf agar Character Rise + Blur Transition bisa berjalan berurutan.
+      titleLines.forEach((line) => {
+        const text = line.dataset.text || line.textContent.trim();
+        line.textContent = '';
+        Array.from(text).forEach((character, index) => {
+          const span = document.createElement('span');
+          span.className = 'char';
+          span.style.setProperty('--i', index);
+          span.setAttribute('aria-hidden', 'true');
+          span.textContent = character === ' ' ? '\u00a0' : character;
+          line.appendChild(span);
+        });
+      });
+
+      // Teks asli tetap tersedia untuk pembaca layar.
+      const heading = document.getElementById('hero-title');
+      heading.setAttribute('aria-label', 'Tak semua progres harus kamu kerjakan sendiri.');
+
+      if (IMAGEKIT_VIDEO_URL.trim()) {
+        video.src = IMAGEKIT_VIDEO_URL.trim();
+        video.hidden = false;
+        fallback.hidden = true;
+        video.addEventListener('error', () => {
+          video.hidden = true;
+          fallback.hidden = false;
+        }, { once: true });
+        const playAttempt = video.play();
+        if (playAttempt && typeof playAttempt.catch === 'function') {
+          playAttempt.catch(() => {
+            // Autoplay dapat dibatasi browser; video tetap tersedia dan dapat diputar setelah interaksi.
+          });
+        }
+      } else {
+        video.hidden = true;
+        fallback.hidden = false;
+      }
+    })();
+  </script>
+</body>
+</html>
